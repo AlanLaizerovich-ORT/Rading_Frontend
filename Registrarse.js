@@ -91,22 +91,108 @@ export default function Registrarse({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F0F0F0' },
-  header: { backgroundColor: '#1565D8', paddingTop: Platform.OS === 'ios' ? 60 : 45, paddingBottom: 35, paddingHorizontal: 28 },
-  tagline: { color: 'white', fontSize: 30, fontWeight: '700', marginBottom: 6 },
-  subtitle: { color: 'rgba(255,255,255,0.7)', fontSize: 15, fontWeight: '400' },
-  card: { backgroundColor: '#b4b7bc63', marginHorizontal: 16, marginTop: 20, marginBottom: 30, borderRadius: 24, padding: 24, borderWidth: 1, borderColor: 'rgba(0, 0, 0, 0.05)' },
-  sectionHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
-  sectionDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#1565D8', marginRight: 8 },
-  sectionTitle: { color: '#1565D8', fontSize: 12, fontWeight: '700', textTransform: 'uppercase' },
-  row: { flexDirection: 'row' },
-  // Estilos actualizados para Términos y Privacidad
-  termsContainer: { marginBottom: 16, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', marginTop: 4 },
-  termsText: { color: '#4A5568', fontSize: 12 },
-  termsLinkRow: { flexDirection: 'row' },
-  termsLink: { color: '#1565D8', fontWeight: '700', fontSize: 12, textDecorationLine: 'underline' },
-  // Botón
-  boton: { backgroundColor: '#1565D8', height: 50, borderRadius: 14, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20 },
-  botonTexto: { color: 'white', fontWeight: '700', fontSize: 16, flex: 1, textAlign: 'center', marginLeft: 16 },
-  arrowText: { color: 'white', fontSize: 20, fontWeight: 'bold' },
+  // ====== ESTRUCTURA PRINCIPAL ======
+  container: { 
+    flex: 1, 
+    backgroundColor: '#F0F0F0' 
+  },
+
+  // ====== HEADER (REGISTRO) ======
+  header: { 
+    backgroundColor: '#1565D8', 
+    paddingTop: Platform.OS === 'ios' ? 60 : 45, 
+    paddingBottom: 35, 
+    paddingHorizontal: 28 
+  },
+  tagline: { 
+    color: 'white', 
+    fontSize: 30, 
+    fontWeight: '700', 
+    marginBottom: 6 
+  },
+  subtitle: { 
+    color: 'rgba(255,255,255,0.7)', 
+    fontSize: 15, 
+    fontWeight: '400' 
+  },
+
+  // ====== CONTENEDOR CARD (FORMULARIO) ======
+  card: { 
+    backgroundColor: '#b4b7bc63', 
+    marginHorizontal: 16, 
+    marginTop: 20, 
+    marginBottom: 30, 
+    borderRadius: 24, 
+    padding: 24, 
+    borderWidth: 1, 
+    borderColor: 'rgba(0, 0, 0, 0.05)' 
+  },
+  
+  // ====== SECCIONES Y FILAS ======
+  sectionHeader: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    marginBottom: 14 
+  },
+  sectionDot: { 
+    width: 6, 
+    height: 6, 
+    borderRadius: 3, 
+    backgroundColor: '#1565D8', 
+    marginRight: 8 
+  },
+  sectionTitle: { 
+    color: '#1565D8', 
+    fontSize: 12, 
+    fontWeight: '700', 
+    textTransform: 'uppercase' 
+  },
+  row: { 
+    flexDirection: 'row' 
+  },
+
+  // ====== TÉRMINOS Y PRIVACIDAD ======
+  termsContainer: { 
+    marginBottom: 16, 
+    flexDirection: 'row', 
+    flexWrap: 'wrap', 
+    alignItems: 'center', 
+    marginTop: 4 
+  },
+  termsText: { 
+    color: '#4A5568', 
+    fontSize: 12 
+  },
+  termsLinkRow: { 
+    flexDirection: 'row' 
+  },
+  termsLink: { 
+    color: '#1565D8', 
+    fontWeight: '700', 
+    fontSize: 12, 
+    textDecorationLine: 'underline' 
+  },
+
+  // ====== BOTÓN DE ACCIÓN ======
+  boton: { 
+    backgroundColor: '#1565D8', 
+    height: 50, 
+    borderRadius: 14, 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    paddingHorizontal: 20 
+  },
+  botonTexto: { 
+    color: 'white', 
+    fontWeight: '700', 
+    fontSize: 16, 
+    flex: 1, 
+    textAlign: 'center', 
+    marginLeft: 16 
+  },
+  arrowText: { 
+    color: 'white', 
+    fontSize: 20, 
+    fontWeight: 'bold' 
+  },
 });

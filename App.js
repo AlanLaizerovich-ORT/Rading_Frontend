@@ -7,7 +7,6 @@ import Login from './Login';
 import Registrarse from './Registrarse';
 import TipoUsuario from './TipoUsuario';
 
-// Componentes por Carpeta (Corregido el typo de letras)
 import RegistrarseCliente from './Cliente/RegistrarseCliente';
 import RegistrarseTrabajador from './Trabajador/RegistrarseTrabajdor';
 

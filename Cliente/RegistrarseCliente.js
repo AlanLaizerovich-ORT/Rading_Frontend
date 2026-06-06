@@ -144,33 +144,188 @@ const checkboxStyles = StyleSheet.create({
 });
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F0F0F0' },
-  header: { backgroundColor: '#1565D8', paddingTop: Platform.OS === 'ios' ? 60 : 45, paddingBottom: 35, paddingHorizontal: 28 },
-  tagline: { color: 'white', fontSize: 30, fontWeight: '700', marginBottom: 6 },
-  subtitle: { color: 'rgba(255,255,255,0.7)', fontSize: 15, fontWeight: '400' },
-  card: { backgroundColor: '#b4b7bc63', marginHorizontal: 16, marginTop: 20, marginBottom: 40, borderRadius: 24, padding: 24, borderWidth: 1, borderColor: 'rgba(0, 0, 0, 0.05)' },
-  sectionHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
-  sectionDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#1565D8', marginRight: 8 },
-  sectionTitle: { color: '#1565D8', fontSize: 12, fontWeight: '700', textTransform: 'uppercase' },
-  divider: { height: 1, backgroundColor: 'rgba(0, 0, 0, 0.1)', marginVertical: 18 },
-  macroTabs: { backgroundColor: 'rgba(0,0,0,0.06)', borderRadius: 12, height: 40, marginBottom: 14, overflow: 'hidden' },
-  tabsRelativeWrapper: { flexDirection: 'row', width: '100%', height: '100%', position: 'relative' },
-  burbujaActiva: { position: 'absolute', top: 0, bottom: 0, backgroundColor: '#1565D8', borderRadius: 12 },
-  tabButton: { flex: 1, justifyContent: 'center', alignItems: 'center', zIndex: 2 },
-  tabContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', width: '100%', paddingHorizontal: 4 },
-  tabButtonText: { fontSize: 11, fontWeight: '700', color: '#4A5568', marginRight: 4 },
-  tabButtonTextActive: { color: 'white' },
-  badge: { backgroundColor: 'rgba(0, 0, 0, 0.08)', borderRadius: 5, paddingHorizontal: 4, paddingVertical: 1, minWidth: 13, alignItems: 'center', justifyContent: 'center' },
-  badgeActive: { backgroundColor: 'rgba(255, 255, 255, 0.25)' },
-  badgeText: { fontSize: 9, fontWeight: '700', color: '#4A5568' },
-  badgeTextActive: { color: 'white' },
-  subCatContainer: { marginBottom: 16, backgroundColor: 'rgba(255,255,255,0.4)', padding: 12, borderRadius: 14 },
-  fieldLabelSub: { color: '#2D3748', fontSize: 12, fontWeight: '600', marginBottom: 12 },
-  tagsWrapper: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
-  tag: { backgroundColor: 'white', width: '48%', height: 45, borderRadius: 10, borderWidth: 1, borderColor: 'rgba(0,0,0,0.1)', alignItems: 'center', justifyContent: 'center', marginBottom: 10, paddingHorizontal: 4 },
-  tagActive: { backgroundColor: '#1565D8', borderColor: '#1565D8' },
-  tagText: { fontSize: 10.5, color: '#4A5568', fontWeight: '600', textAlign: 'center' },
-  tagTextActive: { color: 'white', fontWeight: '700' },
-  boton: { backgroundColor: '#1565D8', height: 50, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
-  botonTexto: { color: 'white', fontWeight: '700', fontSize: 16 },
+  // ====== ESTRUCTURA PRINCIPAL ======
+  container: { 
+    flex: 1, 
+    backgroundColor: '#F0F0F0' 
+  },
+
+  header: { 
+    backgroundColor: '#1565D8', 
+    paddingTop: Platform.OS === 'ios' ? 60 : 45, 
+    paddingBottom: 35, 
+    paddingHorizontal: 28 
+  },
+  tagline: { 
+    color: 'white', 
+    fontSize: 30, 
+    fontWeight: '700', 
+    marginBottom: 6 
+  },
+  subtitle: { 
+    color: 'rgba(255,255,255,0.7)', 
+    fontSize: 15, 
+    fontWeight: '400' 
+  },
+
+  // ====== CONTENEDOR CARD ======
+  card: { 
+    backgroundColor: '#b4b7bc63', 
+    marginHorizontal: 16, 
+    marginTop: 20, 
+    marginBottom: 40, 
+    borderRadius: 24, 
+    padding: 24, 
+    borderWidth: 1, 
+    borderColor: 'rgba(0, 0, 0, 0.05)' 
+  },
+  sectionHeader: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    marginBottom: 16 
+  },
+  sectionDot: { 
+    width: 6, 
+    height: 6, 
+    borderRadius: 3, 
+    backgroundColor: '#1565D8', 
+    marginRight: 8 
+  },
+  sectionTitle: { 
+    color: '#1565D8', 
+    fontSize: 12, 
+    fontWeight: '700', 
+    textTransform: 'uppercase' 
+  },
+  divider: { 
+    height: 1, 
+    backgroundColor: 'rgba(0, 0, 0, 0.1)', 
+    marginVertical: 18 
+  },
+
+  // ====== MACRO TABS (SELECTOR) ======
+  macroTabs: { 
+    backgroundColor: 'rgba(0,0,0,0.06)', 
+    borderRadius: 12, 
+    height: 40, 
+    marginBottom: 14, 
+    overflow: 'hidden' 
+  },
+  tabsRelativeWrapper: { 
+    flexDirection: 'row', 
+    width: '100%', 
+    height: '100%', 
+    position: 'relative' 
+  },
+  burbujaActiva: { 
+    position: 'absolute', 
+    top: 0, 
+    bottom: 0, 
+    backgroundColor: '#1565D8', 
+    borderRadius: 12 
+  },
+  tabButton: { 
+    flex: 1, 
+    justifyContent: 'center', 
+    alignItems: 'center', 
+    zIndex: 2 
+  },
+  tabContent: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    justifyContent: 'center', 
+    width: '100%', 
+    paddingHorizontal: 4 
+  },
+  tabButtonText: { 
+    fontSize: 11, 
+    fontWeight: '700', 
+    color: '#4A5568', 
+    marginRight: 4 
+  },
+  tabButtonTextActive: { 
+    color: 'white' 
+  },
+
+  // ====== BADGES ======
+  badge: { 
+    backgroundColor: 'rgba(0, 0, 0, 0.08)', 
+    borderRadius: 5, 
+    paddingHorizontal: 4, 
+    paddingVertical: 1, 
+    minWidth: 13, 
+    alignItems: 'center', 
+    justifyContent: 'center' 
+  },
+  badgeActive: { 
+    backgroundColor: 'rgba(255, 255, 255, 0.25)' 
+  },
+  badgeText: { 
+    fontSize: 9, 
+    fontWeight: '700', 
+    color: '#4A5568' 
+  },
+  badgeTextActive: { 
+    color: 'white' 
+  },
+
+  // ====== SUB-CATEGORÍAS Y TAGS ======
+  subCatContainer: { 
+    marginBottom: 16, 
+    backgroundColor: 'rgba(255,255,255,0.4)', 
+    padding: 12, 
+    borderRadius: 14 
+  },
+  fieldLabelSub: { 
+    color: '#2D3748', 
+    fontSize: 12, 
+    fontWeight: '600', 
+    marginBottom: 12 
+  },
+  tagsWrapper: { 
+    flexDirection: 'row', 
+    flexWrap: 'wrap', 
+    justifyContent: 'space-between' 
+  },
+  tag: { 
+    backgroundColor: 'white', 
+    width: '48%', 
+    height: 45, 
+    borderRadius: 10, 
+    borderWidth: 1, 
+    borderColor: 'rgba(0,0,0,0.1)', 
+    alignItems: 'center', 
+    justifyContent: 'center', 
+    marginBottom: 10, 
+    paddingHorizontal: 4 
+  },
+  tagActive: { 
+    backgroundColor: '#1565D8', 
+    borderColor: '#1565D8' 
+  },
+  tagText: { 
+    fontSize: 10.5, 
+    color: '#4A5568', 
+    fontWeight: '600', 
+    textAlign: 'center' 
+  },
+  tagTextActive: { 
+    color: 'white', 
+    fontWeight: '700' 
+  },
+
+  // ====== BOTÓN FINAL ======
+  boton: { 
+    backgroundColor: '#1565D8', 
+    height: 50, 
+    borderRadius: 14, 
+    alignItems: 'center', 
+    justifyContent: 'center', 
+    marginTop: 10 
+  },
+  botonTexto: { 
+    color: 'white', 
+    fontWeight: '700', 
+    fontSize: 16 
+  },
 });

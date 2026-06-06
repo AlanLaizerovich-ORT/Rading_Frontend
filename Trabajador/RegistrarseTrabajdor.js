@@ -179,27 +179,50 @@ export default function RegistrarseTrabajador({ navigation }) {
   );
 }
 
+// ====== ESTILOS DE ENTRADAS DE TEXTO ======
 const inputStyles = StyleSheet.create({
   wrapper: { marginBottom: 18 },
-  label: { color: '#4A5568', fontSize: 11, fontWeight: '600', letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 4 },
-  input: { color: '#1A202C', fontSize: 15, paddingVertical: 8 },
-  underline: { height: 1, backgroundColor: 'rgba(0, 0, 0, 0.15)' },
+  label: { 
+    color: '#4A5568', 
+    fontSize: 11, 
+    fontWeight: '600', 
+    letterSpacing: 1.2, 
+    textTransform: 'uppercase', 
+    marginBottom: 4 
+  },
+  input: { 
+    color: '#1A202C', 
+    fontSize: 15, 
+    paddingVertical: 8 
+  },
+  underline: { 
+    height: 1, 
+    backgroundColor: 'rgba(0, 0, 0, 0.15)' 
+  },
 });
 
+// ====== ESTILOS DE CHECKBOX ======
 const checkboxStyles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
-  box: { width: 20, height: 20, borderRadius: 5, borderWidth: 2, borderColor: '#1565D8', alignItems: 'center', justifyContent: 'center', marginRight: 10 },
+  box: { 
+    width: 20, 
+    height: 20, 
+    borderRadius: 5, 
+    borderWidth: 2, 
+    borderColor: '#1565D8', 
+    alignItems: 'center', 
+    justifyContent: 'center', 
+    marginRight: 10 
+  },
   boxChecked: { backgroundColor: '#1565D8' },
   checkmark: { color: 'white', fontSize: 11, fontWeight: '700' },
   text: { color: '#4A5568', fontSize: 13, flex: 1 },
 });
 
+// ====== ESTILOS PRINCIPALES DE LA PANTALLA ======
 const styles = StyleSheet.create({
   // --- Contenedor Principal ---
-  container: { 
-    flex: 1, 
-    backgroundColor: '#F0F0F0' 
-  },
+  container: { flex: 1, backgroundColor: '#F0F0F0' },
 
   // --- Header ---
   header: { 
@@ -208,17 +231,8 @@ const styles = StyleSheet.create({
     paddingBottom: 35, 
     paddingHorizontal: 28 
   },
-  tagline: { 
-    color: 'white', 
-    fontSize: 30, 
-    fontWeight: '700', 
-    marginBottom: 6 
-  },
-  subtitle: { 
-    color: 'rgba(255,255,255,0.7)', 
-    fontSize: 15, 
-    fontWeight: '400' 
-  },
+  tagline: { color: 'white', fontSize: 30, fontWeight: '700', marginBottom: 6 },
+  subtitle: { color: 'rgba(255,255,255,0.7)', fontSize: 15, fontWeight: '400' },
 
   // --- Contenedor Central (Card) ---
   card: { 
@@ -233,24 +247,9 @@ const styles = StyleSheet.create({
   },
 
   // --- Sección de Datos y Etiquetas ---
-  sectionHeader: { 
-    flexDirection: 'row', 
-    alignItems: 'center', 
-    marginBottom: 16 
-  },
-  sectionDot: { 
-    width: 6, 
-    height: 6, 
-    borderRadius: 3, 
-    backgroundColor: '#1565D8', 
-    marginRight: 8 
-  },
-  sectionTitle: { 
-    color: '#1565D8', 
-    fontSize: 12, 
-    fontWeight: '700', 
-    textTransform: 'uppercase' 
-  },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
+  sectionDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#1565D8', marginRight: 8 },
+  sectionTitle: { color: '#1565D8', fontSize: 12, fontWeight: '700', textTransform: 'uppercase' },
   fieldLabel: { 
     color: '#4A5568', 
     fontSize: 11, 
@@ -259,122 +258,31 @@ const styles = StyleSheet.create({
     marginBottom: 8, 
     letterSpacing: 0.5 
   },
-  divider: { 
-    height: 1, 
-    backgroundColor: 'rgba(0, 0, 0, 0.1)', 
-    marginVertical: 18 
-  },
+  divider: { height: 1, backgroundColor: 'rgba(0, 0, 0, 0.1)', marginVertical: 18 },
 
   // --- Sistema de Pestañas (Tabs) ---
-  macroTabs: { 
-    backgroundColor: 'rgba(0,0,0,0.06)', 
-    borderRadius: 12, 
-    height: 40, 
-    marginBottom: 14, 
-    overflow: 'hidden' 
-  },
-  tabsRelativeWrapper: { 
-    flexDirection: 'row', 
-    width: '100%', 
-    height: '100%', 
-    position: 'relative' 
-  },
-  burbujaActiva: { 
-    position: 'absolute', 
-    top: 0, 
-    bottom: 0, 
-    backgroundColor: '#1565D8', 
-    borderRadius: 12 
-  },
-  tabButton: { 
-    flex: 1, 
-    justifyContent: 'center', 
-    alignItems: 'center', 
-    zIndex: 2 
-  },
-  tabContent: { 
-    flexDirection: 'row', 
-    alignItems: 'center', 
-    justifyContent: 'center', 
-    width: '100%', 
-    paddingHorizontal: 4 
-  },
-  tabButtonText: { 
-    fontSize: 11, 
-    fontWeight: '700', 
-    color: '#4A5568', 
-    marginRight: 4 
-  },
-  tabButtonTextActive: { 
-    color: 'white' 
-  },
+  macroTabs: { backgroundColor: 'rgba(0,0,0,0.06)', borderRadius: 12, height: 40, marginBottom: 14, overflow: 'hidden' },
+  tabsRelativeWrapper: { flexDirection: 'row', width: '100%', height: '100%', position: 'relative' },
+  burbujaActiva: { position: 'absolute', top: 0, bottom: 0, backgroundColor: '#1565D8', borderRadius: 12 },
+  tabButton: { flex: 1, justifyContent: 'center', alignItems: 'center', zIndex: 2 },
+  tabContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', width: '100%', paddingHorizontal: 4 },
+  tabButtonText: { fontSize: 11, fontWeight: '700', color: '#4A5568', marginRight: 4 },
+  tabButtonTextActive: { color: 'white' },
 
-  // --- Badges (Contadores) ---
-  badge: { 
-    backgroundColor: 'rgba(0, 0, 0, 0.08)', 
-    borderRadius: 5, 
-    paddingHorizontal: 4, 
-    paddingVertical: 1, 
-    minWidth: 13, 
-    alignItems: 'center', 
-    justifyContent: 'center' 
-  },
-  badgeActive: { 
-    backgroundColor: 'rgba(255, 255, 255, 0.25)' 
-  },
-  badgeText: { 
-    fontSize: 9, 
-    fontWeight: '700', 
-    color: '#4A5568' 
-  },
-  badgeTextActive: { 
-    color: 'white' 
-  },
+  // --- Badges ---
+  badge: { backgroundColor: 'rgba(0, 0, 0, 0.08)', borderRadius: 5, paddingHorizontal: 4, paddingVertical: 1, minWidth: 13, alignItems: 'center', justifyContent: 'center' },
+  badgeActive: { backgroundColor: 'rgba(255, 255, 255, 0.25)' },
+  badgeText: { fontSize: 9, fontWeight: '700', color: '#4A5568' },
+  badgeTextActive: { color: 'white' },
 
   // --- Píldoras de Selección ---
-  subCatContainer: { 
-    marginBottom: 16, 
-    backgroundColor: 'rgba(255,255,255,0.4)', 
-    padding: 12, 
-    borderRadius: 14 
-  },
-  fieldLabelSub: { 
-    color: '#2D3748', 
-    fontSize: 12, 
-    fontWeight: '600', 
-    marginBottom: 12 
-  },
-  tagsWrapper: { 
-    flexDirection: 'row', 
-    flexWrap: 'wrap', 
-    justifyContent: 'space-between' 
-  },
-  tag: { 
-    backgroundColor: 'white', 
-    width: '48%', 
-    height: 45, 
-    borderRadius: 10, 
-    borderWidth: 1, 
-    borderColor: 'rgba(0,0,0,0.1)', 
-    alignItems: 'center', 
-    justifyContent: 'center', 
-    marginBottom: 10, 
-    paddingHorizontal: 4 
-  },
-  tagActive: { 
-    backgroundColor: '#1565D8', 
-    borderColor: '#1565D8' 
-  },
-  tagText: { 
-    fontSize: 10.5, 
-    color: '#4A5568', 
-    fontWeight: '600', 
-    textAlign: 'center' 
-  },
-  tagTextActive: { 
-    color: 'white', 
-    fontWeight: '700' 
-  },
+  subCatContainer: { marginBottom: 16, backgroundColor: 'rgba(255,255,255,0.4)', padding: 12, borderRadius: 14 },
+  fieldLabelSub: { color: '#2D3748', fontSize: 12, fontWeight: '600', marginBottom: 12 },
+  tagsWrapper: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  tag: { backgroundColor: 'white', width: '48%', height: 45, borderRadius: 10, borderWidth: 1, borderColor: 'rgba(0,0,0,0.1)', alignItems: 'center', justifyContent: 'center', marginBottom: 10, paddingHorizontal: 4 },
+  tagActive: { backgroundColor: '#1565D8', borderColor: '#1565D8' },
+  tagText: { fontSize: 10.5, color: '#4A5568', fontWeight: '600', textAlign: 'center' },
+  tagTextActive: { color: 'white', fontWeight: '700' },
 
   // --- Botón de Acción ---
   boton: { 

@@ -72,14 +72,14 @@ const styles = StyleSheet.create({
     overflow: 'hidden', 
     alignItems: 'center', 
     paddingTop: 30,
-    justifyContent: 'flex-end', // Alinea el contenido (imagen) hacia abajo
-    height: 260, // Ajusté la altura para dar espacio a la imagen grande
+    justifyContent: 'flex-end', 
+    height: 260, 
   },
   imagen: { 
-    width: 200,     // Imagen más grande
-    height: 200,    // Imagen más grande
+    width: 200,     
+    height: 200,    
     resizeMode: 'contain', 
-    marginBottom: -5, // La pega directamente contra la barra azul
+    marginBottom: -5, 
   },
   etiqueta: { 
     backgroundColor: '#1565D8', 
