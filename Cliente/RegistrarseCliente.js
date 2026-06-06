@@ -1,197 +1,176 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import { StatusBar } from 'expo-status-bar';
 import {
   StyleSheet,
   Text,
   View,
-  TextInput,
   TouchableOpacity,
   ScrollView,
+  Platform,
+  Animated,
 } from 'react-native';
 
-const SERVICIOS = [
-  'Plomería',
-  'Electricidad',
-  'Pintura',
-  'Carpintería',
-  'Limpieza',
-  'Jardinería',
-  'Cerrajería',
-  'Mudanzas',
-];
+const SUBCATEGORIAS = {
+  domesticos: ['Electricista', 'Gasista', 'Plomero', 'Limpieza', 'Jardinero', 'Cerrajero'],
+  freelance: ['Diseñador Gráfico', 'Programador', 'Redactor', 'Editor de Video', 'Community Manager'],
+  profesionales: ['Abogado', 'Contador', 'Arquitecto', 'Médico', 'Psicólogo', 'Ingeniero'],
+};
+
+// Componente Checkbox idéntico al del trabajador
+function Checkbox({ label, checked, onToggle }) {
+  return (
+    <TouchableOpacity style={checkboxStyles.row} onPress={onToggle} activeOpacity={0.7}>
+      <View style={[checkboxStyles.box, checked && checkboxStyles.boxChecked]}>
+        {checked && <Text style={checkboxStyles.checkmark}>✓</Text>}
+      </View>
+      <Text style={checkboxStyles.text}>{label}</Text>
+    </TouchableOpacity>
+  );
+}
 
 export default function RegistrarseCliente({ navigation }) {
-  const [servicio, setServicio] = useState('');
-  const [direccion, setDireccion] = useState('');
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [macroCategoria, setMacroCategoria] = useState('domesticos');
+  const [serviciosSeleccionados, setServiciosSeleccionados] = useState({
+    domesticos: [],
+    freelance: [],
+    profesionales: [],
+  });
+
+  // Estados para los checkbox
+  const [mayorEdad, setMayorEdad] = useState(false);
+  const [terminos, setTerminos] = useState(false);
+
+  const animacionMover = useRef(new Animated.Value(0)).current;
+
+  const cambiarTab = (categoria, index) => {
+    setMacroCategoria(categoria);
+    Animated.spring(animacionMover, {
+      toValue: index,
+      useNativeDriver: false,
+      bounciness: 0,
+    }).start();
+  };
+
+  const toggleServicio = (servicio) => {
+    const actuales = serviciosSeleccionados[macroCategoria];
+    const nuevos = actuales.includes(servicio)
+      ? actuales.filter(s => s !== servicio)
+      : [...actuales, servicio];
+
+    setServiciosSeleccionados({
+      ...serviciosSeleccionados,
+      [macroCategoria]: nuevos
+    });
+  };
+
+  const finalizarRegistro = () => {
+    alert('¡Registro de Cliente Completo!');
+    navigation.reset({ index: 0, routes: [{ name: 'Login' }] });
+  };
+
+  const posicionIzquierda = animacionMover.interpolate({
+    inputRange: [0, 1, 2],
+    outputRange: ['0%', '33.3333%', '66.6666%'],
+  });
 
   return (
-    <ScrollView
-      style={styles.container}
-      showsVerticalScrollIndicator={false}
-      keyboardShouldPersistTaps="handled"
-    >
-      {/* Header azul */}
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
       <View style={styles.header}>
-        <Text style={styles.titulo}>Solo un paso más...</Text>
+        <Text style={styles.tagline}>Solo un paso más...</Text>
+        <Text style={styles.subtitle}>Seleccioná tus servicios de interés</Text>
       </View>
 
-      {/* Card */}
       <View style={styles.card}>
+        <View style={styles.sectionHeader}>
+          <View style={styles.sectionDot} />
+          <Text style={styles.sectionTitle}>Preferencias</Text>
+        </View>
 
-        {/* Dropdown Preferencias */}
-        <TouchableOpacity
-          style={styles.dropdown}
-          activeOpacity={0.85}
-          onPress={() => setDropdownOpen(!dropdownOpen)}
-        >
-          <Text style={[styles.dropdownText, !servicio && styles.placeholder]}>
-            {servicio || 'Preferencias de servicios'}
-          </Text>
-          <Text style={styles.arrow}>{dropdownOpen ? '▲' : '▼'}</Text>
-        </TouchableOpacity>
-
-        {dropdownOpen && (
-          <View style={styles.dropdownList}>
-            {SERVICIOS.map((item) => (
-              <TouchableOpacity
-                key={item}
-                style={styles.dropdownItem}
-                onPress={() => {
-                  setServicio(item);
-                  setDropdownOpen(false);
-                }}
-              >
-                <Text style={styles.dropdownItemText}>{item}</Text>
+        <View style={styles.macroTabs}>
+          <View style={styles.tabsRelativeWrapper}>
+            <Animated.View style={[styles.burbujaActiva, { width: '33.3333%', left: posicionIzquierda }]} />
+            
+            {['domesticos', 'freelance', 'profesionales'].map((cat, index) => (
+              <TouchableOpacity key={cat} style={styles.tabButton} onPress={() => cambiarTab(cat, index)}>
+                <View style={styles.tabContent}>
+                  <Text style={[styles.tabButtonText, macroCategoria === cat && styles.tabButtonTextActive]}>
+                    {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                  </Text>
+                  <View style={[styles.badge, macroCategoria === cat && styles.badgeActive]}>
+                    <Text style={[styles.badgeText, macroCategoria === cat && styles.badgeTextActive]}>
+                      {serviciosSeleccionados[cat].length}
+                    </Text>
+                  </View>
+                </View>
               </TouchableOpacity>
             ))}
           </View>
-        )}
+        </View>
 
-        {/* Input Dirección */}
-        <TextInput
-          style={styles.input}
-          placeholder="Dirección"
-          placeholderTextColor="#999"
-          value={direccion}
-          onChangeText={setDireccion}
-        />
+        <View style={styles.subCatContainer}>
+          <Text style={styles.fieldLabelSub}>¿Qué servicios te interesan?</Text>
+          <View style={styles.tagsWrapper}>
+            {SUBCATEGORIAS[macroCategoria].map((servicio) => {
+              const activo = serviciosSeleccionados[macroCategoria].includes(servicio);
+              return (
+                <TouchableOpacity key={servicio} style={[styles.tag, activo && styles.tagActive]} onPress={() => toggleServicio(servicio)} activeOpacity={0.7}>
+                  <Text numberOfLines={2} style={[styles.tagText, activo && styles.tagTextActive]}>{activo ? '✓ ' : '+ '} {servicio}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
 
-        {/* Botón Ingresar */}
-        <TouchableOpacity style={styles.boton} activeOpacity={0.85}>
-          <Text style={styles.botonTexto}>Ingresar</Text>
+        {/* Sección de Checkboxes */}
+        <View style={styles.divider} />
+        <Checkbox label="Confirmo que tengo 18+ años" checked={mayorEdad} onToggle={() => setMayorEdad(!mayorEdad)} />
+        <Checkbox label="Acepto términos y condiciones" checked={terminos} onToggle={() => setTerminos(!terminos)} />
+
+        <TouchableOpacity style={styles.boton} activeOpacity={0.85} onPress={finalizarRegistro}>
+          <Text style={styles.botonTexto}>Finalizar Registro</Text>
         </TouchableOpacity>
-
       </View>
+      <StatusBar style="light" />
     </ScrollView>
   );
 }
 
+const checkboxStyles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
+  box: { width: 20, height: 20, borderRadius: 5, borderWidth: 2, borderColor: '#1565D8', alignItems: 'center', justifyContent: 'center', marginRight: 10 },
+  boxChecked: { backgroundColor: '#1565D8' },
+  checkmark: { color: 'white', fontSize: 11, fontWeight: '700' },
+  text: { color: '#4A5568', fontSize: 13, flex: 1 },
+});
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F0F0F0',
-  },
-
-  header: {
-    backgroundColor: '#1565D8',
-    paddingTop: 100,
-    paddingBottom: 80,
-    paddingHorizontal: 28,
-    alignItems: 'center',
-  },
-
-  titulo: {
-    color: 'white',
-    fontSize: 28,
-    fontWeight: '800',
-    textAlign: 'center',
-  },
-
-  card: {
-    backgroundColor: '#D0D0D0',
-    marginHorizontal: 20,
-    marginTop: -40,
-    borderRadius: 16,
-    padding: 20,
-    paddingBottom: 28,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 10,
-    elevation: 6,
-    zIndex: 10,
-  },
-
-  dropdown: {
-    backgroundColor: 'white',
-    borderRadius: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 13,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-
-  dropdownText: {
-    fontSize: 14,
-    color: '#222',
-  },
-
-  placeholder: {
-    color: '#999',
-  },
-
-  arrow: {
-    fontSize: 11,
-    color: '#555',
-  },
-
-  dropdownList: {
-    backgroundColor: 'white',
-    borderRadius: 8,
-    marginBottom: 12,
-    overflow: 'hidden',
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-  },
-
-  dropdownItem: {
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
-  },
-
-  dropdownItemText: {
-    fontSize: 14,
-    color: '#222',
-  },
-
-  input: {
-    backgroundColor: 'white',
-    borderRadius: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 13,
-    fontSize: 14,
-    color: '#222',
-    marginBottom: 20,
-  },
-
-  boton: {
-    backgroundColor: '#1565D8',
-    borderRadius: 8,
-    paddingVertical: 13,
-    alignItems: 'center',
-  },
-
-  botonTexto: {
-    color: 'white',
-    fontWeight: '700',
-    fontSize: 15,
-    letterSpacing: 0.3,
-  },
+  container: { flex: 1, backgroundColor: '#F0F0F0' },
+  header: { backgroundColor: '#1565D8', paddingTop: Platform.OS === 'ios' ? 60 : 45, paddingBottom: 35, paddingHorizontal: 28 },
+  tagline: { color: 'white', fontSize: 30, fontWeight: '700', marginBottom: 6 },
+  subtitle: { color: 'rgba(255,255,255,0.7)', fontSize: 15, fontWeight: '400' },
+  card: { backgroundColor: '#b4b7bc63', marginHorizontal: 16, marginTop: 20, marginBottom: 40, borderRadius: 24, padding: 24, borderWidth: 1, borderColor: 'rgba(0, 0, 0, 0.05)' },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
+  sectionDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#1565D8', marginRight: 8 },
+  sectionTitle: { color: '#1565D8', fontSize: 12, fontWeight: '700', textTransform: 'uppercase' },
+  divider: { height: 1, backgroundColor: 'rgba(0, 0, 0, 0.1)', marginVertical: 18 },
+  macroTabs: { backgroundColor: 'rgba(0,0,0,0.06)', borderRadius: 12, height: 40, marginBottom: 14, overflow: 'hidden' },
+  tabsRelativeWrapper: { flexDirection: 'row', width: '100%', height: '100%', position: 'relative' },
+  burbujaActiva: { position: 'absolute', top: 0, bottom: 0, backgroundColor: '#1565D8', borderRadius: 12 },
+  tabButton: { flex: 1, justifyContent: 'center', alignItems: 'center', zIndex: 2 },
+  tabContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', width: '100%', paddingHorizontal: 4 },
+  tabButtonText: { fontSize: 11, fontWeight: '700', color: '#4A5568', marginRight: 4 },
+  tabButtonTextActive: { color: 'white' },
+  badge: { backgroundColor: 'rgba(0, 0, 0, 0.08)', borderRadius: 5, paddingHorizontal: 4, paddingVertical: 1, minWidth: 13, alignItems: 'center', justifyContent: 'center' },
+  badgeActive: { backgroundColor: 'rgba(255, 255, 255, 0.25)' },
+  badgeText: { fontSize: 9, fontWeight: '700', color: '#4A5568' },
+  badgeTextActive: { color: 'white' },
+  subCatContainer: { marginBottom: 16, backgroundColor: 'rgba(255,255,255,0.4)', padding: 12, borderRadius: 14 },
+  fieldLabelSub: { color: '#2D3748', fontSize: 12, fontWeight: '600', marginBottom: 12 },
+  tagsWrapper: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  tag: { backgroundColor: 'white', width: '48%', height: 45, borderRadius: 10, borderWidth: 1, borderColor: 'rgba(0,0,0,0.1)', alignItems: 'center', justifyContent: 'center', marginBottom: 10, paddingHorizontal: 4 },
+  tagActive: { backgroundColor: '#1565D8', borderColor: '#1565D8' },
+  tagText: { fontSize: 10.5, color: '#4A5568', fontWeight: '600', textAlign: 'center' },
+  tagTextActive: { color: 'white', fontWeight: '700' },
+  boton: { backgroundColor: '#1565D8', height: 50, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
+  botonTexto: { color: 'white', fontWeight: '700', fontSize: 16 },
 });

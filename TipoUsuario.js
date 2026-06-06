@@ -1,99 +1,96 @@
-import {
-  StyleSheet, Text, View, TouchableOpacity,
-  Image, ScrollView,
-} from 'react-native';
+import React from 'react';
+import { StyleSheet, Text, View, TouchableOpacity, Image, ScrollView, Platform } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 
 export default function TipoUsuario({ navigation }) {
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-      {/* Header azul */}
       <View style={styles.header}>
         <Text style={styles.titulo}>¿Qué tipo de{'\n'}usuario es?</Text>
       </View>
 
-      {/* Cards */}
       <View style={styles.cardsContainer}>
-
         {/* Cliente */}
-        <TouchableOpacity style={styles.card} activeOpacity={0.85}>
-          <Image
-            source={require('./assets/clienteRegistro.png')}
-            style={styles.imagen}
-          />
+        <TouchableOpacity 
+          style={styles.card} 
+          activeOpacity={0.85} 
+          onPress={() => navigation.navigate('Registrarse', { tipo: 'cliente' })}
+        >
+          <Image source={require('./assets/seleccionarCliente.png')} style={styles.imagen} />
           <View style={styles.etiqueta}>
             <Text style={styles.etiquetaTexto}>Cliente</Text>
           </View>
         </TouchableOpacity>
 
         {/* Trabajador */}
-        <TouchableOpacity style={styles.card} activeOpacity={0.85}>
-          <Image
-            source={require('./assets/trabajadorRegistro.png')}
-            style={styles.imagen}
-          />
+        <TouchableOpacity 
+          style={styles.card} 
+          activeOpacity={0.85} 
+          onPress={() => navigation.navigate('Registrarse', { tipo: 'trabajador' })}
+        >
+          <Image source={require('./assets/seleccionarTrabajador.png')} style={styles.imagen} />
           <View style={styles.etiqueta}>
             <Text style={styles.etiquetaTexto}>Trabajador</Text>
           </View>
         </TouchableOpacity>
-
       </View>
+      <StatusBar style="light" />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F0F0F0',
+  // ====== ESTRUCTURA GENERAL ======
+  container: { 
+    flex: 1, 
+    backgroundColor: '#F0F0F0', 
+  },
+  cardsContainer: { 
+    paddingHorizontal: 24, 
+    paddingTop: 30, 
+    gap: 20, 
   },
 
+  // ====== HEADER PRINCIPAL ======
   header: {
     backgroundColor: '#1565D8',
-    paddingTop: 80,
+    paddingTop: Platform.OS === 'ios' ? 90 : 70,
     paddingBottom: 60,
     paddingHorizontal: 28,
   },
-
-  titulo: {
-    color: 'white',
-    fontSize: 34,
-    fontWeight: '800',
-    lineHeight: 42,
+  titulo: { 
+    color: 'white', 
+    fontSize: 34, 
+    fontWeight: '800', 
+    lineHeight: 42, 
   },
 
-  cardsContainer: {
-    paddingHorizontal: 24,
+  // ====== TARJETAS DE SELECCIÓN (CARDS) ======
+  card: { 
+    backgroundColor: '#D6E4FF', 
+    borderRadius: 20, 
+    overflow: 'hidden', 
+    alignItems: 'center', 
     paddingTop: 30,
-    gap: 20,
+    justifyContent: 'flex-end', // Alinea el contenido (imagen) hacia abajo
+    height: 260, // Ajusté la altura para dar espacio a la imagen grande
   },
-
-  card: {
-    backgroundColor: '#D6E4FF',
-    borderRadius: 20,
-    overflow: 'hidden',
-    alignItems: 'center',
-    paddingTop: 30,
-    paddingBottom: 0,
+  imagen: { 
+    width: 200,     // Imagen más grande
+    height: 200,    // Imagen más grande
+    resizeMode: 'contain', 
+    marginBottom: -5, // La pega directamente contra la barra azul
   },
-
-  imagen: {
-    width: 140,
-    height: 140,
-    resizeMode: 'contain',
-    marginBottom: 16,
+  etiqueta: { 
+    backgroundColor: '#1565D8', 
+    width: '100%', 
+    paddingVertical: 14, 
+    alignItems: 'center', 
   },
-
-  etiqueta: {
-    backgroundColor: '#1565D8',
-    width: '100%',
-    paddingVertical: 10,
-    alignItems: 'center',
-  },
-
-  etiquetaTexto: {
-    color: 'white',
-    fontWeight: '700',
-    fontSize: 14,
-    letterSpacing: 0.5,
+  etiquetaTexto: { 
+    color: 'white', 
+    fontWeight: '700', 
+    fontSize: 16, 
+    letterSpacing: 0.5, 
   },
 });
