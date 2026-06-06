@@ -10,6 +10,9 @@ import {
   SafeAreaView,
 } from 'react-native';
 
+import TrabajoActivoCliente from './TrabajoActivoCliente';
+import Search from '../Trabajador/Search';
+
 const PROFILES = [
   {
     id: '1',
@@ -106,18 +109,8 @@ export default function ProfilesScreen({
 }) {
   return (
     <SafeAreaView style={styles.safe}>
-      <View style={styles.searchContainer}>
-        <Text style={styles.searchIconText}>🔍</Text>
-        <TextInput
-          style={styles.searchInput}
-          placeholder="¿Qué necesita? Ej: electricista, etc"
-          placeholderTextColor="#8899cc"
-        />
-        <TouchableOpacity style={styles.filterBtn}>
-          <Text style={styles.filterIcon}>⟨⟩</Text>
-        </TouchableOpacity>
-      </View>
 
+   <Search/>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
@@ -137,7 +130,11 @@ export default function ProfilesScreen({
         <TouchableOpacity onPress={onPressMore} style={styles.moreBtn}>
           <Text style={styles.moreText}>Más...</Text>
         </TouchableOpacity>
+
+        
       </ScrollView>
+              <TrabajoActivoCliente/>
+
     </SafeAreaView>
   );
 }
@@ -151,27 +148,27 @@ const GOLD = '#ffd700';
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: BLUE_DARK,
+    backgroundColor: WHITE,
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#12206e',
+    backgroundColor: '#8a8a8a',
     marginHorizontal: 16,
     marginVertical: 12,
     borderRadius: 24,
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderWidth: 1,
-    borderColor: '#2a4fd6',
   },
   searchIconText: {
+  
     fontSize: 16,
     marginRight: 8,
   },
   searchInput: {
+    color: '#000000',
     flex: 1,
-    color: WHITE,
     fontSize: 14,
     padding: 0,
   },
@@ -179,8 +176,8 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   filterIcon: {
-    color: '#8899cc',
-    fontSize: 18,
+    color: '#000000',
+    fontSize: 20,
   },
   scroll: {
     flex: 1,
