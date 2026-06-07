@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 
 import TrabajoActivoCliente from './TrabajoActivoCliente';
+import OfertaRecibidaOverlayCliente from './OfertaRecibidaOverlayCliente';
 import Search from '../Trabajador/Search';
 
 const PROFILES = [
@@ -107,10 +108,14 @@ export default function ProfilesScreen({
   onPressChat = () => {},
   onPressMore = () => {},
 }) {
+
+  const [showOferta, setShowOferta] = useState(false);
+
   return (
     <SafeAreaView style={styles.safe}>
 
    <Search/>
+   
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
@@ -133,7 +138,18 @@ export default function ProfilesScreen({
 
         
       </ScrollView>
-              <TrabajoActivoCliente/>
+              <TrabajoActivoCliente onPress={() => setShowOferta(true)}/>
+
+                <OfertaRecibidaOverlayCliente
+  visible={showOferta}
+  onClose={() => setShowOferta(false)}
+  nombre="Jonatan Naifeld"
+  distancia="5.7 Km"
+  valoracion="5.00"
+  precio="100.000$"
+  extra="0 - 20.000$"
+  onChat={() => navigation.navigate("Chat")}
+/>
 
     </SafeAreaView>
   );
@@ -195,7 +211,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: BLUE_CARD,
+    backgroundColor: '#1565D8',
     borderRadius: 12,
     marginBottom: 10,
     padding: 12,

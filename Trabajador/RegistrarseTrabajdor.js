@@ -87,7 +87,7 @@ export default function RegistrarseTrabajador({ navigation }) {
   const finalizarRegistro = () => {
     alert('¡Registro Profesional Completo!');
     if (navigation) {
-      navigation.reset({ index: 0, routes: [{ name: 'Login' }] });
+      navigation.reset({ index: 0, routes: [{ name: 'Login',  params: {tipo: 'trabajador'} }] } );
     }
   };
 

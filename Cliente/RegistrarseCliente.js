@@ -65,7 +65,7 @@ export default function RegistrarseCliente({ navigation }) {
 
   const finalizarRegistro = () => {
     alert('¡Registro de Cliente Completo!');
-    navigation.reset({ index: 0, routes: [{ name: 'Login' }] });
+    navigation.reset({ index: 0, routes: [{ name: 'Login', params: {tipo: 'Cliente'}}] });
   };
 
   const posicionIzquierda = animacionMover.interpolate({

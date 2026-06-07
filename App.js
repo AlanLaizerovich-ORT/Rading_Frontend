@@ -10,6 +10,9 @@ import TipoUsuario from './TipoUsuario';
 import RegistrarseCliente from './Cliente/RegistrarseCliente';
 import RegistrarseTrabajador from './Trabajador/RegistrarseTrabajdor';
 
+import BuscadorTrabajador from './Trabajador/BuscadorTrabajador'
+import BuscadorCliente from './Cliente/BuscadorCliente'
+
 const Stack = createStackNavigator();
 
 export default function App() {
@@ -21,6 +24,8 @@ export default function App() {
         <Stack.Screen name="Registrarse" component={Registrarse} />
         <Stack.Screen name="RegistrarseCliente" component={RegistrarseCliente} />
         <Stack.Screen name="RegistrarseTrabajador" component={RegistrarseTrabajador} />
+        <Stack.Screen name="BuscadorTrabajador" component={BuscadorTrabajador} />
+        <Stack.Screen name="BuscadorCliente" component={BuscadorCliente} />
       </Stack.Navigator>
     </NavigationContainer>
   );

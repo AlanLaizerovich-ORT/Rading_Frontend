@@ -39,7 +39,8 @@ const styles = StyleSheet.create({
   container: {
     width: "100%",
     height: 64,
-    backgroundColor: "#F3C64D",
+    backgroundColor: "#ffbb00",
+    backgroundColor: "#ffbb00",
     borderRadius: 12,
     flexDirection: "row",
     alignItems: "center",

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,8 +9,8 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import TrabajoActivoTrabajador from "./TrabajoActivoTrabajador";
+import OfertasActivasOverlayTrabajador from "./OfertasActivasOverlayTrabajador"
 import Search from "./Search";
-
 
 
 const trabajos = [
@@ -87,6 +87,9 @@ const TrabajoCard = ({ item }) => {
 };
 
 export default function BuscadorTrabajador() {
+
+  const [showOverlay, setShowOverlay] = useState(false);
+
   return (
             <View style={styles.container}>
       {/* Buscador */}
@@ -100,7 +103,35 @@ export default function BuscadorTrabajador() {
         renderItem={({ item }) => <TrabajoCard item={item} />}
         showsVerticalScrollIndicator={false}
       />
-            <TrabajoActivoTrabajador/> 
+          
+<TrabajoActivoTrabajador
+  onPress={() => setShowOverlay(true)}
+/>
+
+<OfertasActivasOverlayTrabajador
+  visible={showOverlay}
+  onClose={() => setShowOverlay(false)}
+  ofertas={[
+    {
+      id: 1,
+      nombre: "Andre Díaz",
+      categoria: "Plomería",
+      horario: "16:30",
+      distancia: "1.8km",
+      precio: "32.000$",
+      foto: "https://picsum.photos/200",
+    },
+    {
+      id: 2,
+      nombre: "Andre Díaz",
+      categoria: "Plomería",
+      horario: "16:30",
+      distancia: "1.8km",
+      precio: "32.000$",
+      foto: "https://picsum.photos/201",
+    },
+  ]}
+/>
 
     </View>
     
@@ -129,7 +160,7 @@ const styles = StyleSheet.create({
 
   card: {
     flexDirection: "row",
-    backgroundColor: "#0D47C7",
+    backgroundColor: '#1565D8',
     borderRadius: 12,
     marginBottom: 15,
     overflow: "hidden",

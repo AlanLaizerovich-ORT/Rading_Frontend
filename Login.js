@@ -12,7 +12,17 @@ import {
   ScrollView,
 } from 'react-native';
 
-export default function Login({ navigation }) {
+export default function Login({route, navigation }) {
+
+    const { tipo } = route.params || { tipo: 'cliente' };
+
+    const Sesion = () => {
+ if (tipo === 'trabajador') {
+      navigation.navigate('BuscadorTrabajador');
+    } else {
+      navigation.navigate('BuscadorCliente');
+    }
+    }
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -51,7 +61,7 @@ export default function Login({ navigation }) {
             autoCapitalize="none"
           />
 
-          <TouchableOpacity style={styles.loginButton} activeOpacity={0.85}>
+          <TouchableOpacity style={styles.loginButton} activeOpacity={0.85} onPress={Sesion}>
             <Text style={styles.loginButtonText}>Iniciar sesion</Text>
           </TouchableOpacity>
 
