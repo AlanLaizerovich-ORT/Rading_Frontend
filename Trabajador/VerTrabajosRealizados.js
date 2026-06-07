@@ -58,11 +58,11 @@ const TrabajoCard = ({ item }) => {
           // navegación futura
         }}
       />
-
+    
       <View style={styles.infoContainer}>
         <View style={styles.row}>
-          <Text style={styles.label}>Categoría:</Text>
-          <Text style={styles.label}>Horario:</Text>
+          <Text style={styles.atributes}>Categoría:</Text>
+          <Text style={styles.atributes}>Horario:</Text>
         </View>
 
         <View style={styles.row}>
@@ -72,11 +72,11 @@ const TrabajoCard = ({ item }) => {
 
         <View style={styles.rowBottom}>
           <Text style={styles.bottomText}>
-            <Text style={styles.label}>Rating:</Text> {item.rating} ⭐
+            <Text style={styles.atributes}>Rating:</Text> {item.rating} ⭐
           </Text>
 
           <Text style={styles.bottomText}>
-            <Text style={styles.label}>Fijo:</Text> {item.precio}
+            <Text style={styles.atributes}>Fijo:</Text> {item.precio}
           </Text>
         </View>
       </View>
@@ -86,8 +86,10 @@ const TrabajoCard = ({ item }) => {
   );
 };
 
-export default function BusquedaTrabajos() {
+export default function BusquedaTrabajos({navigation}) {
   return (
+    
+     
     <View style={styles.container}>
       {/* Buscador */}
       <View style={styles.searchContainer}>
@@ -103,7 +105,7 @@ export default function BusquedaTrabajos() {
         </TouchableOpacity>
       </View>
 
-      <Text style={styles.titulo}>Trabajos</Text>
+      <Text style={styles.titulo}>Trabajos Realizados</Text>
 
       <FlatList
         data={trabajos}
@@ -157,6 +159,14 @@ const styles = StyleSheet.create({
     position: "relative",
     minHeight: 100,
   },
+  atributes:{
+
+    fontSize: 20,
+    fontWeight: "700",
+     color: "#ffffff",
+     marginBottom: 7
+
+  },
 
   nombre: {
     
@@ -183,6 +193,7 @@ const styles = StyleSheet.create({
   },
 
   row: {
+    
     flexDirection: "row",
     justifyContent: "space-between",
   },
@@ -196,16 +207,16 @@ const styles = StyleSheet.create({
   label: {
     color: "#FFF",
     fontWeight: "700",
-    fontSize: 14,
+    fontSize: 18,
   },
 
   value: {
     color: "#FFF",
-    fontSize: 14,
+    fontSize: 18,
   },
 
   bottomText: {
     color: "#FFF",
-    fontSize: 13,
+    fontSize: 18,
   },
 });

@@ -14,6 +14,8 @@ import BuscadorTrabajador from './Trabajador/BuscadorTrabajador'
 import BuscadorCliente from './Cliente/BuscadorCliente'
 
 import VerTrabajosRealizados from  './Trabajador/VerTrabajosRealizados';
+import detalleTrabajoRealizado from  './Trabajador/detalleTrabajoRealizado';
+
 
 const Stack = createStackNavigator();
 
@@ -28,6 +30,7 @@ export default function App() {
         <Stack.Screen name="RegistrarseTrabajador" component={RegistrarseTrabajador} />
         <Stack.Screen name="BuscadorTrabajador" component={BuscadorTrabajador} />
         <Stack.Screen name="BuscadorCliente" component={BuscadorCliente} />
+       
       </Stack.Navigator>
     </NavigationContainer>
   );
